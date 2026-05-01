@@ -1,14 +1,21 @@
 # 📊 Projeto IoT - Monitoramento de Temperatura
 
-## 📌 Descrição
+---
+
+## 📌 Descrição do Projeto
 
 Este projeto tem como objetivo realizar a ingestão, armazenamento e visualização de dados de temperatura provenientes de dispositivos IoT.
 
-A solução foi construída utilizando um pipeline de dados com Python, banco de dados PostgreSQL em container Docker e visualização através de dashboard com Streamlit.
+A solução implementa um pipeline completo de dados, incluindo:
+
+* Coleta de dados via arquivo CSV
+* Processamento com Python
+* Armazenamento em banco PostgreSQL (via Docker)
+* Visualização em dashboard interativo com Streamlit
 
 ---
 
-## 🚀 Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
 * Python 3.12
 * PostgreSQL
@@ -19,9 +26,114 @@ A solução foi construída utilizando um pipeline de dados com Python, banco de
 
 ---
 
-## ⚙️ Estrutura do Projeto
+##  Configuração do Banco de Dados (Docker)
 
+O banco PostgreSQL é executado em container Docker.
+
+###  Subir o ambiente:
+
+```bash
+docker compose up -d
 ```
+
+###  Parar o ambiente:
+
+```bash
+docker compose down
+```
+
+---
+
+## ⚙️ Instalação do Projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd iot
+```
+
+---
+
+### 2. Instalar dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+*(ou manualmente)*
+
+```bash
+pip install pandas sqlalchemy psycopg streamlit
+```
+
+---
+
+### 3. Executar o pipeline de dados
+
+```bash
+python src/ingest.py
+```
+
+Este script:
+
+* Cria a tabela no banco
+* Lê o CSV
+* Insere os dados
+
+---
+
+##  Estrutura da Base de Dados
+
+Tabela: `temperature_readings`
+
+| Coluna      | Tipo      |
+| ----------- | --------- |
+| id          | integer   |
+| device_id   | varchar   |
+| temperature | float     |
+| timestamp   | timestamp |
+
+---
+
+##  Análises SQL
+
+Foram criadas views para análise dos dados:
+
+* Média de temperatura por dispositivo
+* Leituras por hora
+* Temperatura máxima e mínima por dia
+  
+  <img width="750" height="802" alt="image" src="https://github.com/user-attachments/assets/fa5e7465-2948-4aca-b554-844aa846a3bb" />
+
+
+---
+
+##  Dashboard
+
+O dashboard foi desenvolvido com Streamlit.
+
+###  Executar:
+
+```bash
+streamlit run dashboard/dashboard.py
+```
+
+---
+
+### 📊 Dashboard em execução
+
+<img width="1912" height="914" alt="image" src="https://github.com/user-attachments/assets/653f8789-0f37-4df0-b279-d365144ad9a3" />
+
+<img width="1912" height="914" alt="image" src="https://github.com/user-attachments/assets/8fbee5a5-fdd2-459e-b86a-5a42b0087885" />
+
+---
+
+---
+
+## Estrutura do Projeto
+
+```bash
 iot/
 │
 ├── data/
@@ -40,105 +152,28 @@ iot/
 
 ---
 
-## 🐳 Configuração do Banco (Docker)
-
-O banco de dados PostgreSQL é executado via Docker.
-
-### Subir o container:
-
-```
-docker compose up -d
-```
-
-### Parar o container:
-
-```
-docker compose down
-```
-
----
-
-## 🧱 Pipeline de Dados
-
-O script `ingest.py` é responsável por:
-
-* Criar a tabela `temperature_readings`
-* Ler o arquivo CSV
-* Inserir os dados no banco PostgreSQL
-
-### Executar:
-
-```
-python src/ingest.py
-```
-
----
-
-## 🗄️ Estrutura da Tabela
-
-Tabela: `temperature_readings`
-
-| Coluna      | Tipo      |
-| ----------- | --------- |
-| id          | integer   |
-| device_id   | varchar   |
-| temperature | float     |
-| timestamp   | timestamp |
-
----
-
-## 📊 Análises SQL
-
-Foram criadas views para análise dos dados:
-
-* Média de temperatura por dispositivo
-* Leituras por hora
-* Temperatura máxima e mínima por dia
-
----
-
-## 📈 Dashboard
-
-O dashboard foi desenvolvido com Streamlit para visualização dos dados.
-
-### Executar:
-
-```
-streamlit run dashboard/dashboard.py
-```
-
-### Funcionalidades:
-
-* Visualização da temperatura ao longo do tempo
-* Média de temperatura por dispositivo
-* Estatísticas básicas (média, máximo e mínimo)
-* Tabela de dados
-
----
-
-## ✅ Resultados
+## Resultados
 
 O projeto permite:
 
 * Ingestão automatizada de dados
-* Armazenamento estruturado em banco relacional
-* Análise de dados com SQL
-* Visualização interativa com dashboard
+* Armazenamento em banco relacional
+* Consultas e análises com SQL
+* Visualização simples e eficiente com dashboard
 
 ---
 
-## 📌 Considerações Finais
+## Considerações Finais
 
-Este projeto demonstra a aplicação de conceitos de:
+Este projeto demonstra a aplicação prática de:
 
-* Engenharia de dados
-* Processamento de dados
-* Banco de dados relacional
-* Visualização de dados
+* Engenharia de Dados
+* ETL (Extract, Transform, Load)
+* Banco de Dados Relacional
+* Visualização de Dados
 
 ---
 
-## 👨‍💻 Autor
+## Autor
 
-Desenvolvido por Nicolas Machado.
-
+Nicolas Machado
